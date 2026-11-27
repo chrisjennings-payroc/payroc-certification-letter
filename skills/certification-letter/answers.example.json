@@ -1,0 +1,31 @@
+{
+  "dba": "Acme Billing",
+  "technical_contact": "Jordan Lee, Integration Lead",
+  "certification_date": "December 1, 2026",
+  "reference": "INT-1234",
+  "approach": ["REST API", "Hosted Fields"],
+  "solution_design": "Acme Billing Solution Design v1.2",
+  "certification_script": "Payments certification script, completed Nov 25 2026, 42/42 scenarios passed",
+
+  "certified_areas": ["Merchant Platforms", "Processing Accounts", "Pricing Intents", "Payments (card)", "Secure Tokens", "Hosted Fields"],
+  "certified": ["GET /payments/{paymentId}", "POST /payments"],
+  "base_urls": {"POST /payments": "Both"},
+
+  "features": [
+    {"name": "Tokenization", "comment": "Token uniqueness: MID shared"},
+    {"name": "CVV", "comment": "Mandatory, auto gateway decline"},
+    {"name": "3D Secure 2.0", "comment": ""}
+  ],
+  "payment_methods": [
+    {"name": "Credit Card", "comment": "Visa, Mastercard, Amex, Discover"}
+  ],
+  "hardware": [],
+
+  "flows": [
+    {"flow": "Merchant boarding", "config": "Approved production Pricing Intent ID(s): PI-0001, PI-0002"},
+    {"flow": "Funding operations", "config": "Approved ISV funding account: FA-9001"}
+  ],
+
+  "recommendations_remove": ["Handle bank-transfer returns", "Card-present operational hygiene", "Monitor disputes"],
+  "signer": {"name": "Casey Morgan", "title": "Integration Certification Lead"}
+}

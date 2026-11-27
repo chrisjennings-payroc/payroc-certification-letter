@@ -18,7 +18,7 @@ jobs:
         id: check
         run: |
           set +e
-          python3 scripts/sync_catalogue.py --check > drift.txt
+          python3 skills/certification-letter/scripts/sync_catalogue.py --check > drift.txt
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat drift.txt
       - name: Open or update the drift issue
@@ -33,7 +33,7 @@ jobs:
             cat drift.txt
             echo '```'
             echo
-            echo "To fix: run \`python3 scripts/sync_catalogue.py\`, review the diff (map any UNMAPPED tags in \`TAG_MAP\`), and open a PR."
+            echo "To fix: run \`python3 skills/certification-letter/scripts/sync_catalogue.py\`, review the diff (map any UNMAPPED tags in \`TAG_MAP\`), and open a PR."
             echo
             echo "_Updated by the weekly check on $(date -u +%F)._"
           } > body.md

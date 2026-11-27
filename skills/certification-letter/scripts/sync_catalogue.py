@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate the certification-letter endpoint catalogue from the Payroc OpenAPI spec.
 
-  python3 scripts/sync_catalogue.py          # rewrite catalogue.json + the copy embedded in the letter
-  python3 scripts/sync_catalogue.py --check  # report drift, exit 1 if the committed catalogue is stale
+  python3 skills/certification-letter/scripts/sync_catalogue.py          # rewrite catalogue.json + the copy embedded in the letter
+  python3 skills/certification-letter/scripts/sync_catalogue.py --check  # report drift, exit 1 if the committed catalogue is stale
 
 Display names come from the spec's operation summaries. Grouping lives in TAG_MAP below,
 so a spec tag we have not mapped is reported (and placed under "Other") instead of silently dropped.
@@ -11,9 +11,9 @@ import datetime, json, re, sys, urllib.request
 from pathlib import Path
 
 SPEC_URL = "https://docs.payroc.com/openapi.json"
-ROOT = Path(__file__).resolve().parent.parent
-LETTER = ROOT / "Payroc-Integration-Certification-Letter-Template.html"
-CATALOGUE = ROOT / "catalogue.json"
+SKILL = Path(__file__).resolve().parent.parent  # skills/certification-letter
+LETTER = SKILL / "template.html"
+CATALOGUE = SKILL / "catalogue.json"
 START, END = "/*CATALOGUE:START*/", "/*CATALOGUE:END*/"
 DATE_START, DATE_END = "/*CATALOGUE_DATE:START*/", "/*CATALOGUE_DATE:END*/"
 METHODS = ("get", "post", "put", "patch", "delete")
